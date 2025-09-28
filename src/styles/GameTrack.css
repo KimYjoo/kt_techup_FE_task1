@@ -1,0 +1,28 @@
+.track {
+    width: 204px;
+    background-color: bisque;
+    /* position:relative; */
+    margin-top: 10px;
+}
+
+.cat {
+    width: var(--fw, 64px);
+    height: var(--fh, 64px);
+    background-color: black;
+    position: relative;
+    left: 0;
+    top: 0;
+    transition: transform var(--speed, 1s) linear;
+    transform: translateX(0);
+
+    background-image: url('/public/calico.png');
+    background-repeat: no-repeat;
+
+    background-position: 0 calc(var(--row, 0) * -1 * var(--fh, 64px));
+
+    will-change: transform, background-position;
+}
+
+.cat.run {
+    transform: translateX(144px);
+}
